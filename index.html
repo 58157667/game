@@ -1,470 +1,564 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>太紅株式会社</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太紅株式会社｜大阪の業務用食材卸売</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23B8342E'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='serif' font-weight='bold'>太</text></svg>">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap">
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      color: #2A2A2A;
+      background: #FAF7F2;
+      line-height: 1.8;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    body{
-      font-family: "Yu Gothic", sans-serif;
-      background:#f5f5f5;
-      color:#333;
-      line-height:1.6;
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    /* ===== Layout ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: #B8342E;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
-
-    header{
-      background:white;
-      padding:20px 60px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      box-shadow:0 2px 8px rgba(0,0,0,0.05);
-      position:sticky;
-      top:0;
-      z-index:100;
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      line-height: 1.4;
     }
-
-    header h1{
-      font-size:28px;
-      color:#003366;
+    /* ===== Header ===== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
     }
-
-    nav a{
-      margin-left:25px;
-      text-decoration:none;
-      color:#333;
-      font-weight:bold;
-      transition:0.3s;
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-
-    nav a:hover{
-      color:#0077cc;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-
-    .hero{
-      height:300px;
-      background:
-      linear-gradient(
-        rgba(0,0,0,0.4),
-        rgba(0,0,0,0.4)
-      ),
-      url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
-      background-size:cover;
-      background-position:center;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      color:white;
-      padding:20px;
+    .brand-mark {
+      width: 36px; height: 36px;
+      background: #B8342E;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 700;
+      font-size: 18px;
     }
-
-    .hero-content h2{
-      font-size:48px;
-      margin-bottom:20px;
+    .brand-name {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
     }
-
-    .hero-content p{
-      font-size:20px;
+    .brand-sub {
+      font-size: 10px;
+      color: #888;
+      letter-spacing: 0.05em;
     }
-
-    section{
-      max-width:1200px;
-      margin:auto;
-      padding:80px 20px;
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
     }
-
-    .section-title{
-      text-align:center;
-      margin-bottom:50px;
-      font-size:36px;
-      color:#003366;
+    .nav a:hover { color: #B8342E; }
+    .nav-cta {
+      background: #B8342E;
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 2px;
     }
-
-    .about{
-      background:white;
-      border-radius:10px;
-      padding:40px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    .nav-cta:hover { background: #9A2B26; }
+    /* ===== Hero ===== */
+    .hero {
+      margin-top: 64px;
+      position: relative;
+      height: 70vh;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
     }
-
-    .products{
-      display:grid;
-      grid-template-columns:
-      repeat(auto-fit,minmax(250px,1fr));
-      gap:30px;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OcQkbLTT8oGphFxTdqicw61MnMb') center/cover;
     }
-
-    .card{
-      background:white;
-      border-radius:10px;
-      overflow:hidden;
-      box-shadow:0 2px 10px rgba(0,0,0,0.05);
-      transition:0.3s;
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,26,20,0.75) 0%, rgba(42,26,20,0.4) 100%);
     }
-
-    .card:hover{
-      transform:translateY(-5px);
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
     }
-
-    .card img{
-      width:110%;
-      height:520px;
-      object-fit:cover;
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+      opacity: 0.9;
     }
-
-    .card-content{
-      padding:20px;
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 20px;
     }
-
-    .card-content h3{
-      margin-bottom:10px;
-      color:#003366;
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 520px;
+      opacity: 0.92;
     }
-
-    .strengths{
-      display:grid;
-      grid-template-columns:
-      repeat(auto-fit,minmax(250px,1fr));
-      gap:30px;
+    /* ===== About ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
     }
-
-    .strength-box{
-      background:white;
-      padding:30px;
-      border-radius:10px;
-      text-align:center;
-      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    .about-text p {
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.9;
     }
-
-    .company-table{
-      width:100%;
-      border-collapse:collapse;
-      background:white;
-      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    .about-image {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
     }
-
-    .company-table th,
-    .company-table td{
-      padding:15px;
-      border:1px solid #ddd;
+    /* ===== Products ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
-
-    .company-table th{
-      background:#003366;
-      color:white;
-      width:30%;
+    .product-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    .contact{
-      background:white;
-      padding:40px;
-      border-radius:10px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
     }
-
-    .contact input,
-    .contact textarea{
-      width:100%;
-      padding:15px;
-      margin-top:10px;
-      margin-bottom:20px;
-      border:1px solid #ccc;
-      border-radius:5px;
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
     }
-
-    .contact button{
-      background:#003366;
-      color:white;
-      border:none;
-      padding:15px 30px;
-      border-radius:5px;
-      cursor:pointer;
-      transition:0.3s;
+    .product-body {
+      padding: 20px;
     }
-
-    .contact button:hover{
-      background:#0055aa;
+    .product-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
-
-    footer{
-      background:#003366;
-      color:white;
-      text-align:center;
-      padding:30px;
-      margin-top:60px;
+    .product-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
     }
-
-    @media(max-width:768px){
-
-      header{
-        flex-direction:column;
-      }
-
-      nav{
-        margin-top:15px;
-      }
-
-      nav a{
-        margin:0 10px;
-      }
-
-      .hero-content h2{
-        font-size:32px;
-      }
-
+    .product-note {
+      margin-top: 32px;
+      font-size: 13px;
+      color: #888;
+      padding: 16px;
+      background: rgba(184,52,46,0.04);
+      border-left: 3px solid #B8342E;
     }
-
+    /* ===== Reasons ===== */
+    .reasons-section {
+      background: #fff;
+    }
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .reason-item {
+      padding: 28px;
+      background: #FAF7F2;
+      border-radius: 4px;
+    }
+    .reason-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #B8342E;
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .reason-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .reason-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+    }
+    /* ===== Target ===== */
+    .target-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .target-tag {
+      padding: 10px 24px;
+      background: #fff;
+      border: 1px solid rgba(184,52,46,0.2);
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #B8342E;
+    }
+    /* ===== Online CTA ===== */
+    .online-section {
+      background: linear-gradient(135deg, #2D4A3E 0%, #1f362c 100%);
+      color: #fff;
+    }
+    .online-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .online-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .online-desc {
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+    .online-btn {
+      flex-shrink: 0;
+      padding: 16px 40px;
+      background: #B8342E;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .online-btn:hover { background: #9A2B26; }
+    /* ===== Contact ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .contact-info {
+      background: #fff;
+      padding: 32px;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .contact-row {
+      display: flex;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .contact-label {
+      width: 100px;
+      color: #888;
+      flex-shrink: 0;
+    }
+    .contact-value {
+      flex: 1;
+      font-weight: 500;
+    }
+    .contact-phone {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #B8342E;
+    }
+    .contact-qr-wrap {
+      background: #fff;
+      padding: 32px;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-qr-img {
+      width: 100%;
+      max-width: 260px;
+    }
+    .contact-qr-text {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #666;
+    }
+    /* ===== Footer ===== */
+    .site-footer {
+      background: #2A2A2A;
+      color: #aaa;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+    .footer-brand {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      section { padding: 56px 0; }
+      .section-title { font-size: 24px; margin-bottom: 28px; }
+      .nav { display: none; }
+      .hero { height: 50vh; min-height: 360px; }
+      .hero-title { font-size: 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .online-inner { flex-direction: column; text-align: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
   </style>
-
 </head>
 <body>
-
-<header>
-
-  <h1>太紅株式会社</h1>
-
-  <nav>
-    <a href="#home">ホーム</a>
-    <a href="#company">会社紹介</a>
-    <a href="#order">商品一覧</a>
-	   <a href="#consult">相談サービス</a>
-    <a href="#contact">御連絡</a>
-  </nav>
-
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">太</span>
+      <span>
+        <span class="brand-name">太紅株式会社</span><br>
+        <span class="brand-sub">TAIKO Co., Ltd.</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#about">会社紹介</a>
+      <a href="#products">取扱商品</a>
+      <a href="#reasons">選ばれる理由</a>
+<a href="https://taikojapan.onrender.com/trade.html">貿易</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
 </header>
-
-<section class="hero">
-
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
   <div class="hero-content">
-
-    <h2>日本品質を中国市場へ</h2>
-
-    <p>
-      日本の日用品・文具・キッチン用品・コンサルティングを
-      中国へ輸出販売しております。
-    </p>
-
+    <p class="hero-eyebrow">大阪の業務用食材卸売｜大阪から全国へ</p>
+    <h1 class="hero-title">おいしい食材を、<br>大阪から。</h1>
+    <p class="hero-desc">飲食店、麻辣湯店、中華物産店などへ、幅広い業務用食材をお届けします。</p>
   </div>
-
 </section>
-
-<section id="company">
-
-  <h2 class="section-title">会社紹介</h2>
-
-  <div class="about">
-
-    <p>
-      太紅株式会社は2025年3月に日本で設立され、中国総公司の海外事業展開戦略の一環として、日本市場における事業推進および日中ビジネス交流の強化を目的としております。 中国総公司は2015年に設立され、長年にわたり貿易事業、コンサルティングサービス、EC事業、観光関連サービス等の分野において事業を展開し、豊富な業界経験、顧客基盤および運営ノウハウを構築してまいりました。 当社は中国総公司の経営実績と事業資源を基盤とし、日本市場において国際貿易、ビジネスコンサルティング、EC運営、観光関連サービス及びクロスボーダービジネス支援等の事業を展開しております。 「誠実・専門性・効率・共栄」を企業理念とし、日中両市場を結ぶ架け橋として、お客様へ高品質で信頼性の高いサービスの提供を目指しております。 今後は日本国内での事業基盤を強化し、市場開拓、販売チャネル拡大及びブランド構築を推進し、持続的な成長と企業価値向上を目指してまいります
-    </p>
-
-    <br>
-
-    <p>&nbsp;
-     </p>
-
-  </div>
-
-</section>
-
-<section id="order">
-
-  <h2 class="section-title">取扱商品</h2>
-
-  <div class="products">
-
-    <div class="card">
-<img src="スクリーンショット 2026-05-18 110652.jpg" width="417" height="819" alt=""/> 
-
-      <div class="card-content">
-
-        <h3>文具用品</h3>
-
-        <p>
-          修正テープ、はさみ、
-          テープのりなど。
-        </p>
-
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">COMPANY</p>
+    <h2 class="section-title">会社紹介</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>太紅株式会社は、大阪市生野区を拠点とする業務用食材卸売会社です。</p>
+        <p>中華料理店、麻辣湯店、火鍋店、その他の飲食店、中華物産店に向けて、食材の仕入れをサポートしています。</p>
+        <p>商品規格、原産地、価格、在庫、納品方法など、仕入れに関するご相談を承ります。</p>
       </div>
-
-    </div>
-
-    <div class="card">
-<img src="スクリーンショット 2026-05-18 110729.jpg" width="376" height="420" alt=""/> 
-      <div class="card-content">
-<h3>日用品</h3>
-
-        <p>
-          衛生用品、生活雑貨、
-          オフィス用品など。
-        </p>
-        
-
+      <div class="about-image">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OcQkbLTT8oGphFxTdqicw61MnMb" alt="大阪の食材卸売倉庫">
       </div>
-
     </div>
-
-    <div class="card">
-<img src="スクリーンショット 2026-05-18 110540.png" width="612" height="248" alt=""/> 
-
-      <div class="card-content">
-<h3>キッチン用品</h3>
-
-        <p>
-          フライパン、鍋、
-          キッチン雑貨など。
-        </p>
-        
-
+  </div>
+</section>
+<!-- ===== Products ===== -->
+<section id="products" style="background:#fff;">
+  <div class="container">
+    <p class="section-label">PRODUCTS</p>
+    <h2 class="section-title">取扱商品</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img class="product-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UlfLbkTRpoX0s3xPS1GcDflmnwb" alt="乾物・でん粉・小麦粉">
+        <div class="product-body">
+          <h3 class="product-name">乾物・でん粉・小麦粉</h3>
+          <p class="product-desc">コーンスターチ、小麦粉、春雨、豆製品、各種乾物など。</p>
+        </div>
       </div>
-
+      <div class="product-card">
+        <img class="product-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T4Rfbx4Lfot9J5x5ksIczuInncb" alt="冷凍食品">
+        <div class="product-body">
+          <h3 class="product-name">冷凍食品</h3>
+          <p class="product-desc">餃子、魚団子、肉団子、火鍋用練り物、冷凍シーフードなど。</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NZ5RbwpDboUeY3xTS07cKv71nme" alt="調味料">
+        <div class="product-body">
+          <h3 class="product-name">調味料</h3>
+          <p class="product-desc">唐辛子、花椒、火鍋の素、各種ソース、香辛料など。</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TywDbOwpzombEqxo47ccykPEnvh" alt="飲料">
+        <div class="product-body">
+          <h3 class="product-name">飲料</h3>
+          <p class="product-desc">お茶飲料、果汁飲料、炭酸飲料など。</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J71RbtJY1ol46TxXq7Wc0DHDncc" alt="食肉・水産物">
+        <div class="product-body">
+          <h3 class="product-name">食肉・水産物</h3>
+          <p class="product-desc">牛肉、豚肉、鶏肉、冷凍食肉、各種水産物など。</p>
+        </div>
+      </div>
     </div>
-
+    <p class="product-note">※取扱商品、原産地、規格、価格、在庫状況は商品ごとに異なります。詳しくはお問い合わせください。</p>
   </div>
-
 </section>
-
-<section>
-
-  <h2 class="section-title">当社の強み</h2>
-
-  <div class="strengths">
-
-    <div class="strength-box">
-
-      <h3>日本品質</h3>
-
-      <br>
-
-      <p>
-        高品質で安全性の高い
-        日本製品を提供。
-      </p>
-
+<!-- ===== Reasons ===== -->
+<section id="reasons" class="reasons-section">
+  <div class="container">
+    <p class="section-label">WHY TAIKO</p>
+    <h2 class="section-title">太紅が選ばれる理由</h2>
+    <div class="reasons-grid">
+      <div class="reason-item">
+        <div class="reason-num">01</div>
+        <h3 class="reason-title">大阪を拠点に仕入れをサポート</h3>
+        <p class="reason-desc">大阪市生野区を拠点に、飲食店や中華物産店の仕入れをお手伝いします。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">02</div>
+        <h3 class="reason-title">幅広い商品を取扱い</h3>
+        <p class="reason-desc">乾物、冷凍食品、調味料、飲料、食肉、水産物など、多様なニーズに対応します。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">03</div>
+        <h3 class="reason-title">業務用卸売に対応</h3>
+        <p class="reason-desc">中華料理店、麻辣湯店、火鍋店、その他の飲食店、中華物産店などに食材を提供します。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">04</div>
+        <h3 class="reason-title">条件に合わせてご相談可能</h3>
+        <p class="reason-desc">商品規格、原産地、価格、在庫、納品方法など、ご希望に応じてご案内します。</p>
+      </div>
     </div>
-
-    <div class="strength-box">
-
-      <h3>中国販売ネットワーク</h3>
-
-      <br>
-
-      <p>
-        中国国内の販売ルートを
-        活用した営業展開。
-      </p>
-
-    </div>
-
-    <div class="strength-box">
-
-      <h3>法人取引対応</h3>
-
-      <br>
-
-      <p>
-        卸売・法人販売に
-        柔軟対応。
-      </p>
-
-    </div>
-
   </div>
-
 </section>
-<section id="consult">
-
-  <h2 class="section-title">
-    コンサルティングサービス
-  </h2>
-
-  <div class="consulting">
-
-    <div class="consult-box">
-
-      <h3>中国市場進出支援</h3>
-
-      <p>
-        中国市場への販売展開、
-        EC販売、代理店開拓を
-        サポートいたします。
-      </p>
-
+<!-- ===== Target ===== -->
+<section id="target">
+  <div class="container">
+    <p class="section-label">TARGET</p>
+    <h2 class="section-title">対象のお客様</h2>
+    <div class="target-list">
+      <span class="target-tag">中華料理店</span>
+      <span class="target-tag">麻辣湯店</span>
+      <span class="target-tag">火鍋店</span>
+      <span class="target-tag">その他の飲食店</span>
+      <span class="target-tag">中華物産店</span>
+      <span class="target-tag">食材の卸売・小売事業者</span>
     </div>
-
-    <div class="consult-box">
-
-      <h3>輸出入サポート</h3>
-
-      <p>
-        日本商品の輸出手続き、
-        貿易対応、
-        通関業務を支援します。
-      </p>
-
-    </div>
-
-    <div class="consult-box">
-
-      <h3>商品調達支援</h3>
-
-      <p>
-        日本国内メーカー、
-        問屋からの商品調達を
-        サポートいたします。
-      </p>
-
-    </div>
-
   </div>
-
 </section>
-<section> <h2 class="section-title">会社概要</h2> <table class="company-table"> <tr> <th>会社名</th> <td>太紅株式会社</td> </tr> <tr> <th>所在地</th> <td>大阪府</td> </tr> <tr> <th>事業内容</th> <td>日用品輸出入・貿易業</td> </tr> <tr> <th>対応地域</th> <td>日本・中国</td> </tr> <tr> <th>取扱商品</th> <td>文具・日用品・キッチン用品・コンサルティング</td> 
-</tr> </table> </section>
+<!-- ===== Online CTA ===== -->
+<section class="online-section">
+  <div class="container">
+    <div class="online-inner">
+      <div>
+        <h2 class="online-title">オンライン卸売サービス</h2>
+        <p class="online-desc">業務用食材をオンラインでご確認いただける卸売サービスです。取扱商品や価格、在庫、納品方法などについて、オンラインでお問い合わせいただけます。大阪を中心に、全国のお客様への対応を進めています。</p>
+      </div>
+      <a href="#contact" class="online-btn">お問い合わせはこちら</a>
+    </div>
+  </div>
+</section>
+<!-- ===== Contact ===== -->
 <section id="contact">
-
-  <h2 class="section-title">御連絡</h2>
-
-  <div class="contact">
-
-    <h3>電話</h3>
-    <p>
-      TEL：070-6927-4040
+  <div class="container">
+    <p class="section-label">CONTACT</p>
+    <h2 class="section-title">お問い合わせ</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">会社名</span>
+          <span class="contact-value">太紅株式会社｜TAIKO Co., Ltd.</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">電話</span>
+          <span class="contact-value contact-phone">070-6927-4040</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">メール</span>
+          <span class="contact-value">tongyouzhang9@gmail.com</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">所在地</span>
+          <span class="contact-value">〒544-0001<br>大阪府大阪市生野区新今里5-15-17 1C</span>
+        </div>
+      </div>
+      <!-- QRコード ここ -->
+      <div class="contact-qr-wrap">
+        <img src="qr-contact.png" alt="LINE・WeChat QRコード" class="contact-qr-img">
+        <p class="contact-qr-text">QRコードからお問い合わせください</p>
+      </div>
+    </div>
+    <p style="margin-top:32px; font-size:14px; color:#666; text-align:center;">
+      業務用食材の仕入れ、オンライン卸売、継続的なお取引について、お気軽にお問い合わせください。<br><br>
+      <strong style="font-family:'Noto Serif JP',serif; font-size:18px; color:#B8342E;">良い食材で、良い商売を。</strong><br>
+      太紅株式会社｜大阪から、食のビジネスを支えます。
     </p>
-
-    <br>
-
-    <h3>電子メール</h3>
-    <p>
-      tongyouzhang9@gmail.com
-    </p>
-
-    <br>
-<h3>アドレス</h3>
-    <p>
-      大阪市生野区新今里５－１５－１７
-    </p>
-
-    <br>
-
-    <br>
-<img src="Weixin Image_20260517192807_14_463.jpg" width="200" height="200" alt=""/><img src="スクリーンショット 2026-05-18 112713.jpg" width="200" height="200" alt=""/></div>
- </section>
-
-<footer>
-
-  © 2026 太紅株式会社 All Rights Reserved.
-
+  </div>
+</section>
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-brand">太紅株式会社｜TAIKO Co., Ltd.</div>
+    <p>© 2025 太紅株式会社. All rights reserved.</p>
+  </div>
 </footer>
-
 </body>
 </html>
